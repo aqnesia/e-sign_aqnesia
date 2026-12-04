@@ -1,4 +1,5 @@
-import { Building2, QrCode, ShieldCheck } from "lucide-react";
+import Image from "next/image";
+import { QrCode, ShieldCheck } from "lucide-react";
 import { UuidSearchForm } from "@/components/UuidSearchForm";
 
 export default function HomePage() {
@@ -42,8 +43,14 @@ export default function HomePage() {
         </div>
 
         <div className="rounded-2xl border border-slate-200 bg-white p-5 shadow-sm">
-          <div className="flex h-9 w-9 items-center justify-center rounded-lg bg-slate-100 text-slate-700">
-            <Building2 className="h-5 w-5" aria-hidden="true" />
+          <div className="flex h-9 w-9 items-center justify-center overflow-hidden rounded-lg bg-slate-100">
+            <Image
+              src="/issuer-icon.png"
+              alt="Ikon Penerbit Resmi"
+              width={32}
+              height={32}
+              className="h-8 w-8 object-contain"
+            />
           </div>
           <h2 className="mt-3 text-sm font-bold text-slate-900">
             Penerbit Resmi

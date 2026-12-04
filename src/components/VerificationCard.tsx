@@ -1,8 +1,8 @@
+import Image from "next/image";
 import Link from "next/link";
 import {
   AlertOctagon,
   Ban,
-  Building2,
   Calendar,
   CheckCircle2,
   Clock,
@@ -231,8 +231,14 @@ export function VerificationCard(props: VerificationCardProps) {
 
           <div className="mt-5 rounded-xl border border-slate-200 bg-slate-50 p-4">
             <div className="flex items-start gap-3">
-              <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg bg-[#C42026]/10 text-[#C42026]">
-                <Building2 className="h-5 w-5" aria-hidden="true" />
+              <div className="flex h-9 w-9 shrink-0 items-center justify-center overflow-hidden rounded-lg bg-slate-100">
+                <Image
+                  src="/issuer-icon.png"
+                  alt="Ikon Penerbit Dokumen"
+                  width={32}
+                  height={32}
+                  className="h-8 w-8 object-contain"
+                />
               </div>
               <div>
                 <p className="text-xs font-medium uppercase tracking-wider text-slate-500">
