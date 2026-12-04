@@ -231,13 +231,13 @@ export function VerificationCard(props: VerificationCardProps) {
 
           <div className="mt-5 rounded-xl border border-slate-200 bg-slate-50 p-4">
             <div className="flex items-start gap-3">
-              <div className="flex h-9 w-9 shrink-0 items-center justify-center overflow-hidden rounded-lg bg-slate-100">
+              <div className="flex h-10 w-10 shrink-0 items-center justify-center overflow-hidden rounded-lg border border-slate-200 bg-white p-1">
                 <Image
                   src="/issuer-icon.png"
                   alt="Ikon Penerbit Dokumen"
                   width={32}
                   height={32}
-                  className="h-8 w-8 object-contain"
+                  className="h-full w-full object-contain"
                 />
               </div>
               <div>

@@ -43,13 +43,13 @@ export default function HomePage() {
         </div>
 
         <div className="rounded-2xl border border-slate-200 bg-white p-5 shadow-sm">
-          <div className="flex h-9 w-9 items-center justify-center overflow-hidden rounded-lg bg-slate-100">
+          <div className="flex h-10 w-10 items-center justify-center overflow-hidden rounded-lg border border-slate-200 bg-white p-1">
             <Image
               src="/issuer-icon.png"
               alt="Ikon Penerbit Resmi"
               width={32}
               height={32}
-              className="h-8 w-8 object-contain"
+              className="h-full w-full object-contain"
             />
           </div>
           <h2 className="mt-3 text-sm font-bold text-slate-900">
