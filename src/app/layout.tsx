@@ -18,6 +18,11 @@ export const metadata: Metadata = {
   title: "Verifikasi Dokumen Elektronik — AQNESIA",
   description:
     "Layanan verifikasi keabsahan pencatatan dokumen elektronik resmi PT Aqnesia Multi Usaha.",
+  icons: {
+    icon: "/logo.png",
+    shortcut: "/logo.png",
+    apple: "/logo.png",
+  },
   robots: {
     index: false,
     follow: false,
