@@ -1,6 +1,6 @@
 "use client";
 
-import { useState, type FormEvent } from "react";
+import { useState, useTransition, type FormEvent } from "react";
 import { useRouter } from "next/navigation";
 import { Search } from "lucide-react";
 
@@ -11,7 +11,7 @@ export function UuidSearchForm() {
   const router = useRouter();
   const [uuidInput, setUuidInput] = useState("");
   const [errorMessage, setErrorMessage] = useState<string | null>(null);
-  const [isSubmitting, setIsSubmitting] = useState(false);
+  const [isPending, startTransition] = useTransition();
 
   function extractUuid(input: string): string {
     const trimmed = input.trim();
@@ -47,8 +47,10 @@ export function UuidSearchForm() {
     }
 
     setErrorMessage(null);
-    setIsSubmitting(true);
-    router.push(`/${encodeURIComponent(candidate.toLowerCase())}`);
+    setUuidInput("");
+    startTransition(() => {
+      router.push(`/${encodeURIComponent(candidate.toLowerCase())}`);
+    });
   }
 
   return (
@@ -76,11 +78,11 @@ export function UuidSearchForm() {
         />
         <button
           type="submit"
-          disabled={isSubmitting}
+          disabled={isPending}
           className="inline-flex shrink-0 items-center justify-center gap-2 rounded-xl bg-[#C42026] px-5 py-3 text-sm font-semibold text-white transition-colors hover:bg-[#a61b20] disabled:cursor-not-allowed disabled:opacity-60"
         >
           <Search className="h-4 w-4" aria-hidden="true" />
-          <span>{isSubmitting ? "Memeriksa..." : "Verifikasi"}</span>
+          <span>{isPending ? "Memeriksa..." : "Verifikasi"}</span>
         </button>
       </div>
       {errorMessage ? (
